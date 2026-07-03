@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    nombre: servicio-service
+    descripcion: Microservicio del Sistema de Reservas
+mensaje:
+  bienvenida: Configuracion cargada desde Config Server para servicio-service

@@ -1,0 +1,41 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    nombre: reserva-service
+    descripcion: Microservicio del Sistema de Reservas
+mensaje:
+  bienvenida: Configuracion cargada desde Config Server para reserva-service
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      clienteService:
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+      servicioService:
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+  retry:
+    instances:
+      clienteRetry:
+        maxAttempts: 3
+        waitDuration: 2s
+      servicioRetry:
+        maxAttempts: 3
+        waitDuration: 2s
